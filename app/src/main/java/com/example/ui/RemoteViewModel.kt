@@ -12,6 +12,7 @@ import com.example.data.RemotePreferencesRepository
 import com.example.model.ActiveSheet
 import com.example.model.BluetoothConnectionState
 import com.example.model.BluetoothDeviceUi
+import com.example.model.BluetoothDiscoverabilityUi
 import com.example.model.RemoteAction
 import com.example.model.RemotePreferences
 import com.example.voice.VoiceSearchManager
@@ -32,6 +33,7 @@ data class RemoteScreenUiState(
     val pairedDevices: List<BluetoothDeviceUi> = emptyList(),
     val discoveredDevices: List<BluetoothDeviceUi> = emptyList(),
     val isScanning: Boolean = false,
+    val discoverability: BluetoothDiscoverabilityUi = BluetoothDiscoverabilityUi(),
     val preferences: RemotePreferences = RemotePreferences(),
     val voiceState: VoiceSearchUiState = VoiceSearchUiState(),
     val activeSheet: ActiveSheet = ActiveSheet.NONE,
@@ -76,15 +78,17 @@ class RemoteViewModel(application: Application) : AndroidViewModel(application) 
         )
     }.combine(
         combine(
+            btController.discoverability,
             voiceManager.state,
             _activeSheet,
             _lastPressedAction,
             _feedbackBanner,
-        ) { voice, sheet, pressed, banner ->
-            QuadState(voice, sheet, pressed, banner)
+        ) { disc, voice, sheet, pressed, banner ->
+            ExtraState(disc, voice, sheet, pressed, banner)
         }
     ) { base, extra ->
         base.copy(
+            discoverability = extra.disc,
             voiceState = extra.voice,
             activeSheet = extra.sheet,
             lastPressedAction = extra.pressed,
@@ -96,7 +100,8 @@ class RemoteViewModel(application: Application) : AndroidViewModel(application) 
         initialValue = RemoteScreenUiState(),
     )
 
-    private data class QuadState(
+    private data class ExtraState(
+        val disc: BluetoothDiscoverabilityUi,
         val voice: VoiceSearchUiState,
         val sheet: ActiveSheet,
         val pressed: RemoteAction?,
@@ -128,6 +133,15 @@ class RemoteViewModel(application: Application) : AndroidViewModel(application) 
         btController.refreshAndRegisterHid()
     }
 
+    fun onDiscoverableResult(resultCode: Int) {
+        if (resultCode > 0) {
+            btController.onDiscoverableGranted(resultCode)
+            showBanner("Visible to Firestick for ${resultCode}s")
+        } else {
+            btController.refreshDiscoverabilityStatus()
+        }
+    }
+
     fun onMicPermissionResult() {
         voiceManager.refreshPermissionAndAvailability()
         if (voiceManager.checkMicPermission()) {
@@ -139,6 +153,7 @@ class RemoteViewModel(application: Application) : AndroidViewModel(application) 
         _activeSheet.value = sheet
         if (sheet == ActiveSheet.BLUETOOTH) {
             btController.refreshPairedDevices()
+            btController.refreshDiscoverabilityStatus()
         } else if (sheet == ActiveSheet.VOICE_SEARCH) {
             voiceManager.refreshPermissionAndAvailability()
             if (voiceManager.checkMicPermission() && voiceManager.state.value.isAvailable) {

@@ -52,7 +52,10 @@
     <string name="bt_sheet_subtitle">Connect as a Bluetooth HID Remote</string>
     <string name="bt_enable_button">Turn On Bluetooth</string>
     <string name="bt_grant_permissions">Grant Nearby Devices Access</string>
-    <string name="bt_make_discoverable">Make Phone Discoverable (120s)</string>
+    <string name="bt_make_discoverable">Make Visible to Firestick (120s)</string>
+    <string name="bt_discoverable_active_title">Visible to Firestick (%1$ds)</string>
+    <string name="bt_discoverable_active_desc">On your Fire TV Stick, select \"%1$s\" under Add Bluetooth Devices.</string>
+    <string name="bt_discoverable_hint">Phone Bluetooth name: %1$s</string>
     <string name="bt_scan_devices">Scan Nearby</string>
     <string name="bt_stop_scan">Stop Scan</string>
     <string name="bt_disconnect">Disconnect</string>
@@ -61,7 +64,7 @@
     <string name="bt_discovered_devices">Nearby Devices</string>
     <string name="bt_no_paired">No paired Bluetooth devices found yet.</string>
     <string name="bt_pairing_guide_title">How to pair with 4K Firestick 2nd Gen</string>
-    <string name="bt_pairing_guide_steps">1. Tap "Make Phone Discoverable" below.\n2. On your Fire TV Stick, open Settings → Controllers &amp; Bluetooth Devices → Other Bluetooth Devices → Add Bluetooth Devices.\n3. Select this phone on your TV to pair, then tap Connect here.</string>
+    <string name="bt_pairing_guide_steps">1. Tap \"Make Visible to Firestick\" above and allow Bluetooth visibility.\n2. On your Fire TV Stick, go to Settings → Controllers &amp; Bluetooth Devices → Other Bluetooth Devices → Add Bluetooth Devices.\n3. Choose \"%1$s\" on your TV. It will pair and connect automatically.</string>
     <string name="bt_hid_initializing">Starting Bluetooth HID profile…</string>
     <string name="bt_hid_unavailable">Bluetooth HID requires Android 9 or higher.</string>
 

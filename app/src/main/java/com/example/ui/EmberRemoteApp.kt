@@ -87,8 +87,8 @@ fun EmberRemoteApp(
 
     val btDiscoverableLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
-    ) {
-        viewModel.onBluetoothEnabledResult()
+    ) { result ->
+        viewModel.onDiscoverableResult(result.resultCode)
     }
 
     BackHandler(enabled = uiState.activeSheet != ActiveSheet.NONE) {
@@ -163,6 +163,7 @@ fun EmberRemoteApp(
 
                         AdaptiveCompanionPane(
                             connectionState = uiState.connectionState,
+                            localDeviceName = uiState.discoverability.localDeviceName,
                             onOpenBluetooth = { viewModel.openSheet(ActiveSheet.BLUETOOTH) },
                             onOpenVoice = { viewModel.openSheet(ActiveSheet.VOICE_SEARCH) },
                             onOpenKeyboard = { viewModel.openSheet(ActiveSheet.KEYBOARD) },
@@ -189,6 +190,7 @@ fun EmberRemoteApp(
                 ActiveSheet.BLUETOOTH -> {
                     BluetoothSheet(
                         connectionState = uiState.connectionState,
+                        discoverability = uiState.discoverability,
                         pairedDevices = uiState.pairedDevices,
                         discoveredDevices = uiState.discoveredDevices,
                         isScanning = uiState.isScanning,
@@ -254,6 +256,7 @@ fun EmberRemoteApp(
 @Composable
 private fun AdaptiveCompanionPane(
     connectionState: BluetoothConnectionState,
+    localDeviceName: String,
     onOpenBluetooth: () -> Unit,
     onOpenVoice: () -> Unit,
     onOpenKeyboard: () -> Unit,
@@ -261,6 +264,7 @@ private fun AdaptiveCompanionPane(
     modifier: Modifier = Modifier,
 ) {
     val palette = LocalRemotePalette.current
+    val phoneName = localDeviceName.ifBlank { "this phone" }
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -279,7 +283,7 @@ private fun AdaptiveCompanionPane(
                     color = palette.voiceAccent,
                 )
                 Text(
-                    text = stringResource(R.string.bt_pairing_guide_steps),
+                    text = stringResource(R.string.bt_pairing_guide_steps, phoneName),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

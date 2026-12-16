@@ -44,6 +44,13 @@ data class BluetoothDeviceUi(
     val isConnected: Boolean,
 )
 
+data class BluetoothDiscoverabilityUi(
+    val isDiscoverable: Boolean = false,
+    val secondsRemaining: Int = 0,
+    val localDeviceName: String = "",
+    val isHidRegistered: Boolean = false,
+)
+
 data class RemotePreferences(
     val lastDeviceAddress: String? = null,
     val lastDeviceName: String? = null,

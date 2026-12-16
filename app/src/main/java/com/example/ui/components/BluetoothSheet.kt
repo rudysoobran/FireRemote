@@ -49,12 +49,14 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.model.BluetoothConnectionState
 import com.example.model.BluetoothDeviceUi
+import com.example.model.BluetoothDiscoverabilityUi
 import com.example.ui.theme.LocalRemotePalette
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BluetoothSheet(
     connectionState: BluetoothConnectionState,
+    discoverability: BluetoothDiscoverabilityUi,
     pairedDevices: List<BluetoothDeviceUi>,
     discoveredDevices: List<BluetoothDeviceUi>,
     isScanning: Boolean,
@@ -214,12 +216,52 @@ fun BluetoothSheet(
                 connectionState !is BluetoothConnectionState.BluetoothDisabled &&
                 connectionState !is BluetoothConnectionState.Unsupported
             ) {
+                val phoneName = discoverability.localDeviceName.ifBlank { "this phone" }
+
+                if (discoverability.isDiscoverable) {
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = palette.voiceAccent.copy(alpha = 0.14f),
+                        border = BorderStroke(1.dp, palette.voiceAccent.copy(alpha = 0.65f)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    R.string.bt_discoverable_active_title,
+                                    discoverability.secondsRemaining,
+                                ),
+                                style = MaterialTheme.typography.titleMedium,
+                                color = palette.voiceAccent,
+                            )
+                            Text(
+                                text = stringResource(R.string.bt_discoverable_active_desc, phoneName),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                } else {
+                    Text(
+                        text = stringResource(R.string.bt_discoverable_hint, phoneName),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    FilledTonalButton(
+                    Button(
                         onClick = onRequestDiscoverable,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = palette.voiceAccent,
+                            contentColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
                         modifier = Modifier
                             .weight(1f)
                             .heightIn(min = 48.dp)
@@ -313,6 +355,7 @@ fun BluetoothSheet(
             }
 
             // 3-Step Pairing Guide for 4K Firestick 2nd Gen
+            val guidePhoneName = discoverability.localDeviceName.ifBlank { "this phone" }
             Card(
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -329,7 +372,7 @@ fun BluetoothSheet(
                         color = palette.voiceAccent,
                     )
                     Text(
-                        text = stringResource(R.string.bt_pairing_guide_steps),
+                        text = stringResource(R.string.bt_pairing_guide_steps, guidePhoneName),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
