@@ -1,0 +1,104 @@
+<resources>
+    <string name="app_name">Ember Remote</string>
+    <string name="remote_subtitle">4K Stick · Gen 2</string>
+
+    <!-- Status & Connection -->
+    <string name="status_connected">Connected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_ready">HID Ready</string>
+    <string name="status_bluetooth_off">Bluetooth Off</string>
+    <string name="status_permission_needed">Permissions Needed</string>
+    <string name="status_unsupported">No Bluetooth</string>
+    <string name="tap_to_pair">Tap to connect Firestick</string>
+
+    <!-- Remote Controls Content Descriptions & Labels -->
+    <string name="cd_power">Power</string>
+    <string name="cd_voice_search">Voice Search</string>
+    <string name="cd_tv_guide">Live TV Guide</string>
+    <string name="cd_dpad_up">Up</string>
+    <string name="cd_dpad_down">Down</string>
+    <string name="cd_dpad_left">Left</string>
+    <string name="cd_dpad_right">Right</string>
+    <string name="cd_dpad_select">Select</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_home">Home</string>
+    <string name="cd_menu">Menu</string>
+    <string name="cd_rewind">Rewind</string>
+    <string name="cd_play_pause">Play or Pause</string>
+    <string name="cd_fast_forward">Fast Forward</string>
+    <string name="cd_volume_up">Volume Up</string>
+    <string name="cd_volume_down">Volume Down</string>
+    <string name="cd_mute">Mute</string>
+    <string name="cd_channel_up">Channel Up</string>
+    <string name="cd_channel_down">Channel Down</string>
+    <string name="cd_recents">Recent Apps</string>
+    <string name="cd_settings">TV Settings</string>
+    <string name="cd_keyboard">Keyboard Input</string>
+    <string name="cd_bluetooth_sheet">Bluetooth Devices</string>
+    <string name="cd_remote_settings">Remote Preferences</string>
+    <string name="cd_close">Close</string>
+
+    <!-- Quick Bar & Shortcuts -->
+    <string name="shortcut_search">Search</string>
+    <string name="shortcut_prime">Prime</string>
+    <string name="shortcut_netflix">Netflix</string>
+    <string name="shortcut_youtube">YouTube</string>
+    <string name="shortcut_apps">Apps</string>
+    <string name="label_vol">VOL</string>
+    <string name="label_ch">CH</string>
+
+    <!-- Bluetooth Sheet -->
+    <string name="bt_sheet_title">Fire TV Stick Pairing</string>
+    <string name="bt_sheet_subtitle">Connect as a Bluetooth HID Remote</string>
+    <string name="bt_enable_button">Turn On Bluetooth</string>
+    <string name="bt_grant_permissions">Grant Nearby Devices Access</string>
+    <string name="bt_make_discoverable">Make Phone Discoverable (120s)</string>
+    <string name="bt_scan_devices">Scan Nearby</string>
+    <string name="bt_stop_scan">Stop Scan</string>
+    <string name="bt_disconnect">Disconnect</string>
+    <string name="bt_connect">Connect</string>
+    <string name="bt_paired_devices">Paired Devices</string>
+    <string name="bt_discovered_devices">Nearby Devices</string>
+    <string name="bt_no_paired">No paired Bluetooth devices found yet.</string>
+    <string name="bt_pairing_guide_title">How to pair with 4K Firestick 2nd Gen</string>
+    <string name="bt_pairing_guide_steps">1. Tap "Make Phone Discoverable" below.\n2. On your Fire TV Stick, open Settings → Controllers &amp; Bluetooth Devices → Other Bluetooth Devices → Add Bluetooth Devices.\n3. Select this phone on your TV to pair, then tap Connect here.</string>
+    <string name="bt_hid_initializing">Starting Bluetooth HID profile…</string>
+    <string name="bt_hid_unavailable">Bluetooth HID requires Android 9 or higher.</string>
+
+    <!-- Voice Search Sheet -->
+    <string name="voice_title">Voice Search</string>
+    <string name="voice_listening">Listening… speak a movie, show, or app</string>
+    <string name="voice_tap_to_speak">Tap microphone to speak</string>
+    <string name="voice_mic_permission_needed">Microphone permission is required for voice search.</string>
+    <string name="voice_grant_mic">Allow Microphone</string>
+    <string name="voice_send_to_tv">Send to Firestick Search</string>
+    <string name="voice_open_tv_mic">Trigger TV Voice Key</string>
+    <string name="voice_search_hint">Or edit spoken text before sending…</string>
+    <string name="voice_unavailable">Speech recognition is not available on this device. You can still type or trigger the TV voice key.</string>
+
+    <!-- Keyboard Sheet -->
+    <string name="kb_title">Keyboard Input</string>
+    <string name="kb_subtitle">Type directly into Fire TV text fields</string>
+    <string name="kb_input_hint">Type search query, email, or password…</string>
+    <string name="kb_send_text">Send Text</string>
+    <string name="kb_send_enter">Send &amp; Enter</string>
+    <string name="kb_backspace">Backspace</string>
+    <string name="kb_clear">Clear</string>
+
+    <!-- Settings Sheet -->
+    <string name="settings_title">Remote Preferences</string>
+    <string name="settings_haptics_title">Tactile Haptic Feedback</string>
+    <string name="settings_haptics_desc">Vibrate subtly on remote button presses</string>
+    <string name="settings_vol_keys_title">Hardware Volume Keys</string>
+    <string name="settings_vol_keys_desc">Use phone volume buttons to control TV volume</string>
+    <string name="settings_auto_connect_title">Auto-Reconnect Last Firestick</string>
+    <string name="settings_auto_connect_desc">Reconnect automatically on launch</string>
+    <string name="settings_dpad_mode_title">D-Pad Gesture Swipe</string>
+    <string name="settings_dpad_mode_desc">Allow swiping across the D-pad ring in addition to tapping</string>
+    <string name="settings_dark_theme_title">Dark Obsidian Chassis</string>
+    <string name="settings_dark_theme_desc">Use dark theater mode or brushed aluminum finish</string>
+
+    <!-- Feedback Banners -->
+    <string name="msg_sent_format">Sent %1$s</string>
+    <string name="msg_not_connected_preview">Not connected to a Firestick — connect via Bluetooth pill above</string>
+</resources>
