@@ -179,9 +179,9 @@ fun RemoteControlSurface(
                     ),
                     shape = RoundedCornerShape(40.dp),
                 )
-                .padding(horizontal = 22.dp, vertical = 20.dp),
+                .padding(horizontal = 20.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             // Subtle hardware model indicator
             Text(
@@ -224,7 +224,7 @@ fun RemoteControlSurface(
                 lastPressedAction = uiState.lastPressedAction,
                 swipeEnabled = uiState.preferences.dpadSwipeEnabled,
                 onAction = onAction,
-                diameter = 224.dp,
+                diameter = 212.dp,
             )
 
             // Row 2: Back | Home | Menu
@@ -262,7 +262,7 @@ fun RemoteControlSurface(
             // Row 3: Media Playback Controls (Rewind | Play/Pause | Fast Forward)
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 RepeatablePillButton(
@@ -271,11 +271,13 @@ fun RemoteControlSurface(
                     testTag = "rewind_button",
                     isHighlighted = uiState.lastPressedAction == RemoteAction.REWIND,
                     onAction = { onAction(RemoteAction.REWIND) },
+                    modifier = Modifier.weight(1f),
                 )
 
                 PlayPauseButton(
                     isHighlighted = uiState.lastPressedAction == RemoteAction.PLAY_PAUSE,
                     onClick = { onAction(RemoteAction.PLAY_PAUSE) },
+                    modifier = Modifier.weight(1.3f),
                 )
 
                 RepeatablePillButton(
@@ -284,6 +286,7 @@ fun RemoteControlSurface(
                     testTag = "fast_forward_button",
                     isHighlighted = uiState.lastPressedAction == RemoteAction.FAST_FORWARD,
                     onAction = { onAction(RemoteAction.FAST_FORWARD) },
+                    modifier = Modifier.weight(1f),
                 )
             }
 
@@ -653,6 +656,7 @@ private fun RepeatablePillButton(
     testTag: String,
     isHighlighted: Boolean,
     onAction: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val palette = LocalRemotePalette.current
     val scope = rememberCoroutineScope()
@@ -669,8 +673,7 @@ private fun RepeatablePillButton(
     )
 
     Box(
-        modifier = Modifier
-            .width(74.dp)
+        modifier = modifier
             .height(48.dp)
             .scale(scale)
             .shadow(4.dp, RoundedCornerShape(24.dp))
@@ -721,6 +724,7 @@ private fun RepeatablePillButton(
 private fun PlayPauseButton(
     isHighlighted: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val palette = LocalRemotePalette.current
     val fill by animateColorAsState(
@@ -735,8 +739,7 @@ private fun PlayPauseButton(
     val desc = stringResource(R.string.cd_play_pause)
 
     Box(
-        modifier = Modifier
-            .width(96.dp)
+        modifier = modifier
             .height(50.dp)
             .scale(scale)
             .shadow(5.dp, RoundedCornerShape(25.dp))

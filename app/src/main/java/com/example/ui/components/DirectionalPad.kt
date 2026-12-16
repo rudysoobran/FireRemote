@@ -16,9 +16,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.KeyboardArrowLeft
-import androidx.compose.material.icons.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -197,7 +197,7 @@ fun DirectionalPad(
         // LEFT
         DpadDirectionButton(
             action = RemoteAction.DPAD_LEFT,
-            icon = Icons.Rounded.KeyboardArrowLeft,
+            icon = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
             contentDesc = stringResource(R.string.cd_dpad_left),
             testTag = "dpad_left_button",
             isHighlighted = highlightedAction == RemoteAction.DPAD_LEFT,
@@ -211,7 +211,7 @@ fun DirectionalPad(
         // RIGHT
         DpadDirectionButton(
             action = RemoteAction.DPAD_RIGHT,
-            icon = Icons.Rounded.KeyboardArrowRight,
+            icon = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
             contentDesc = stringResource(R.string.cd_dpad_right),
             testTag = "dpad_right_button",
             isHighlighted = highlightedAction == RemoteAction.DPAD_RIGHT,
@@ -255,7 +255,7 @@ private fun DpadDirectionButton(
 
     Box(
         modifier = modifier
-            .size(64.dp)
+            .size(56.dp)
             .scale(scale)
             .clip(CircleShape)
             .testTag(testTag)
@@ -324,7 +324,7 @@ private fun CenterSelectButton(
 
     Box(
         modifier = Modifier
-            .size(88.dp)
+            .size(80.dp)
             .scale(scale)
             .shadow(8.dp, CircleShape)
             .clip(CircleShape)
